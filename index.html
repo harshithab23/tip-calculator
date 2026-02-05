@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Calculator</title>
+  <style>
+    /* Reset and base styles */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); padding: 1rem; }
+    /* Centered card */
+    .card { background: #fff; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); padding: 1.5rem; max-width: 360px; width: 100%; border-top: 4px solid #667eea; }
+    h1 { font-size: 1.35rem; margin-bottom: 1rem; color: #667eea; font-weight: 700; }
+    label { display: block; font-size: 0.875rem; color: #5a67d8; font-weight: 500; margin-bottom: 0.25rem; }
+    input { width: 100%; padding: 0.6rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; margin-bottom: 1rem; }
+    input:focus { outline: none; border-color: #667eea; }
+    button { width: 100%; padding: 0.75rem; background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    button:hover { background: linear-gradient(135deg, #5a67d8, #6b46c1); }
+    .error { color: #dc2626; font-size: 0.875rem; margin-top: 0.75rem; display: none; }
+    .error.show { display: block; }
+    .result { margin-top: 1rem; padding: 1rem; border-radius: 8px; background: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 100%); border: 1px solid #c7d2fe; }
+    .result p { font-size: 0.95rem; margin-bottom: 0.25rem; color: #4c1d95; }
+    .result strong { color: #5b21b6; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Tip Calculator</h1>
+    <!-- Bill amount input -->
+    <label for="bill">Bill amount ($)</label>
+    <input type="number" id="bill" placeholder="0.00" min="0" step="0.01">
+    <!-- Tip percentage input -->
+    <label for="tip">Tip percentage (%)</label>
+    <input type="number" id="tip" placeholder="15" min="0" max="100" value="15">
+    <!-- Calculate button -->
+    <button type="button" onclick="calculate()">Calculate</button>
+    <p class="error" id="error">Please enter a valid bill amount and tip percentage (must be greater than zero).</p>
+    <!-- Results: tip and total -->
+    <div class="result" id="result">
+      <p>Tip: <strong id="tipAmount">$0.00</strong></p>
+      <p>Total: <strong id="totalAmount">$0.00</strong></p>
+    </div>
+  </div>
+
+  <script>
+    // Runs when user clicks "Calculate": validate inputs, then compute and show results or show error
+    function calculate() {
+      var bill = parseFloat(document.getElementById('bill').value);
+      var tipPct = parseFloat(document.getElementById('tip').value);
+      var errorEl = document.getElementById('error');
+      // Invalid: empty, NaN, zero, or negative
+      if (isNaN(bill) || bill <= 0 || isNaN(tipPct) || tipPct <= 0) {
+        errorEl.classList.add('show');
+        return;
+      }
+      errorEl.classList.remove('show');
+      var tipAmt = (bill * tipPct) / 100;
+      var total = bill + tipAmt;
+      document.getElementById('tipAmount').textContent = '$' + tipAmt.toFixed(2);
+      document.getElementById('totalAmount').textContent = '$' + total.toFixed(2);
+    }
+  </script>
+</body>
+</html>
